@@ -1,6 +1,6 @@
 #pragma once
 #include <iostream>
-#include <windows.h> // Добавлено для управления цветом консоли
+#include <windows.h> // Р”РѕР±Р°РІР»РµРЅРѕ РґР»СЏ СѓРїСЂР°РІР»РµРЅРёСЏ С†РІРµС‚РѕРј РєРѕРЅСЃРѕР»Рё
 
 using namespace std;
 
@@ -11,7 +11,7 @@ enum GameOption
 	STOPGAME,
 	STARTNEWGAME,
 	CHANGELANGUAGE,
-	CHANGECOLOR // Новый пункт меню
+	CHANGECOLOR // РќРѕРІС‹Р№ РїСѓРЅРєС‚ РјРµРЅСЋ
 };
 
 enum ConsoleColor
@@ -27,15 +27,15 @@ enum ConsoleColor
 
 struct Card
 {
-	unsigned int value; // значение карты
-	unsigned int suit; // масть
+	unsigned int value; // Р·РЅР°С‡РµРЅРёРµ РєР°СЂС‚С‹
+	unsigned int suit; // РјР°СЃС‚СЊ
 };
 
-// Глобальные константы для отображения карт
-const char SUITS[] = { 3, 4, 5, 6 };  // Масть
-const char* VALUES[] = { "", "A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K" }; // Значение карты
+// Р“Р»РѕР±Р°Р»СЊРЅС‹Рµ РєРѕРЅСЃС‚Р°РЅС‚С‹ РґР»СЏ РѕС‚РѕР±СЂР°Р¶РµРЅРёСЏ РєР°СЂС‚
+const char SUITS[] = { 3, 4, 5, 6 };  // РњР°СЃС‚СЊ
+const char* VALUES[] = { "", "A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K" }; // Р—РЅР°С‡РµРЅРёРµ РєР°СЂС‚С‹
 
-// Функция смены цвета текста
+// Р¤СѓРЅРєС†РёСЏ СЃРјРµРЅС‹ С†РІРµС‚Р° С‚РµРєСЃС‚Р°
 void setColor(int colorCode)
 {
 	HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
@@ -47,12 +47,12 @@ int showMenu(int langChoice)
 	int gameOption = -1;
 	if (langChoice == 2)
 	{
-		cout << "--- Ласкаво просимо в Blackjack! ---" << endl;
-		cout << "1 - Почати нову гру" << endl;
-		cout << "2 - Змінити мову" << endl;
-		cout << "3 - Змінити колір тексту" << endl;
-		cout << "0 - Вихід" << endl;
-		cout << "Ваш вибір: ";
+		cout << "--- Р›Р°СЃРєР°РІРѕ РїСЂРѕСЃРёРјРѕ РІ Blackjack! ---" << endl;
+		cout << "1 - РџРѕС‡Р°С‚Рё РЅРѕРІСѓ РіСЂСѓ" << endl;
+		cout << "2 - Р—РјС–РЅРёС‚Рё РјРѕРІСѓ" << endl;
+		cout << "3 - Р—РјС–РЅРёС‚Рё РєРѕР»С–СЂ С‚РµРєСЃС‚Сѓ" << endl;
+		cout << "0 - Р’РёС…С–Рґ" << endl;
+		cout << "Р’Р°С€ РІРёР±С–СЂ: ";
 	}
 	else
 	{
@@ -67,16 +67,16 @@ int showMenu(int langChoice)
 	return gameOption;
 }
 
-// Функция выбора цвета
+// Р¤СѓРЅРєС†РёСЏ РІС‹Р±РѕСЂР° С†РІРµС‚Р°
 void chooseColorMenu(int langChoice)
 {
 	if (langChoice == 2) {
-		cout << "Оберіть колір:" << endl;
-		cout << "1 - Стандартний" << endl;
-		cout << "2 - Зелений" << endl;
-		cout << "3 - Блакитний" << endl;
-		cout << "4 - Жовтий" << endl;
-		cout << "5 - Червоний" << endl;
+		cout << "РћР±РµСЂС–С‚СЊ РєРѕР»С–СЂ:" << endl;
+		cout << "1 - РЎС‚Р°РЅРґР°СЂС‚РЅРёР№" << endl;
+		cout << "2 - Р—РµР»РµРЅРёР№" << endl;
+		cout << "3 - Р‘Р»Р°РєРёС‚РЅРёР№" << endl;
+		cout << "4 - Р–РѕРІС‚РёР№" << endl;
+		cout << "5 - Р§РµСЂРІРѕРЅРёР№" << endl;
 		cout << ">> ";
 	}
 	else {
@@ -102,7 +102,7 @@ void chooseColorMenu(int langChoice)
 	}
 }
 
-// \/\/\/\/\/ Отображение игры \/\/\/\/\/
+// \/\/\/\/\/ РћС‚РѕР±СЂР°Р¶РµРЅРёРµ РёРіСЂС‹ \/\/\/\/\/
 void createTemplateCard(char card[7][13])
 {
 	const char templateCard[7][13] = {
@@ -240,8 +240,8 @@ void playerTurn(Card playerHand[], int& playerHandSize, Card deck[], int& deckIn
 		countScore(playerHand, playerHandSize, playerScore);
 
 		if (languagechoice == 2) {
-			cout << "Карт у колодi залишилось: " << (52 - deckIndex) << endl;
-			cout << "Рахунок: " << playerScore << endl;
+			cout << "РљР°СЂС‚ Сѓ РєРѕР»РѕРґi Р·Р°Р»РёС€РёР»РѕСЃСЊ: " << (52 - deckIndex) << endl;
+			cout << "Р Р°С…СѓРЅРѕРє: " << playerScore << endl;
 		}
 		else {
 			cout << "Cards left in deck: " << (52 - deckIndex) << endl;
@@ -251,7 +251,7 @@ void playerTurn(Card playerHand[], int& playerHandSize, Card deck[], int& deckIn
 		if (playerScore > 21)
 		{
 			if (languagechoice == 2) {
-				cout << "Ви програли!\n";
+				cout << "Р’Рё РїСЂРѕРіСЂР°Р»Рё!\n";
 			}
 			else {
 				cout << "You Lose!\n";
@@ -260,7 +260,7 @@ void playerTurn(Card playerHand[], int& playerHandSize, Card deck[], int& deckIn
 		}
 
 		if (languagechoice == 2) {
-			cout << "Взяти карту чи залишити? (1 - Взяти, 0 - Залишити): ";
+			cout << "Р’Р·СЏС‚Рё РєР°СЂС‚Сѓ С‡Рё Р·Р°Р»РёС€РёС‚Рё? (1 - Р’Р·СЏС‚Рё, 0 - Р—Р°Р»РёС€РёС‚Рё): ";
 		}
 		else {
 			cout << "Hit Or Stand? (1 - Hit, 0 - Stand): ";
@@ -287,19 +287,19 @@ void checkWinner(const Card playerHand[], int playerHandSize, const Card dealerH
 	countScore(dealerHand, dealerHandSize, dealerScore);
 
 	if (languagechoice == 2) {
-		cout << "Рахунок гравця: " << playerScore << endl;
-		cout << "Рахунок дилера: " << dealerScore << endl;
+		cout << "Р Р°С…СѓРЅРѕРє РіСЂР°РІС†СЏ: " << playerScore << endl;
+		cout << "Р Р°С…СѓРЅРѕРє РґРёР»РµСЂР°: " << dealerScore << endl;
 
 		if (playerScore > 21)
-			cout << "Гравець перебрав! Дилер перемагає." << endl;
+			cout << "Р“СЂР°РІРµС†СЊ РїРµСЂРµР±СЂР°РІ! Р”РёР»РµСЂ РїРµСЂРµРјР°РіР°С”." << endl;
 		else if (dealerScore > 21)
-			cout << "Дилер перебрав! Гравець перемагає." << endl;
+			cout << "Р”РёР»РµСЂ РїРµСЂРµР±СЂР°РІ! Р“СЂР°РІРµС†СЊ РїРµСЂРµРјР°РіР°С”." << endl;
 		else if (playerScore > dealerScore)
-			cout << "Гравець перемагає!" << endl;
+			cout << "Р“СЂР°РІРµС†СЊ РїРµСЂРµРјР°РіР°С”!" << endl;
 		else if (dealerScore > playerScore)
-			cout << "Дилер перемагає!" << endl;
+			cout << "Р”РёР»РµСЂ РїРµСЂРµРјР°РіР°С”!" << endl;
 		else
-			cout << "Нічия!" << endl;
+			cout << "РќС–С‡РёСЏ!" << endl;
 	}
 	else {
 		cout << "Player's score: " << playerScore << endl;
@@ -353,7 +353,7 @@ void runGame()
 	Card dealerHand[DECKSIZE];
 	int gameOption = -1;
 
-	// Сбрасываем цвет на стандартный при запуске игры
+	// РЎР±СЂР°СЃС‹РІР°РµРј С†РІРµС‚ РЅР° СЃС‚Р°РЅРґР°СЂС‚РЅС‹Р№ РїСЂРё Р·Р°РїСѓСЃРєРµ РёРіСЂС‹
 	setColor(COLOR_DEFAULT);
 
 	do
@@ -362,7 +362,7 @@ void runGame()
 		switch (gameOption)
 		{
 		case STARTNEWGAME:
-			// Визуальная очистка консоли через сдвиг экрана пустыми строками
+			// Р’РёР·СѓР°Р»СЊРЅР°СЏ РѕС‡РёСЃС‚РєР° РєРѕРЅСЃРѕР»Рё С‡РµСЂРµР· СЃРґРІРёРі СЌРєСЂР°РЅР° РїСѓСЃС‚С‹РјРё СЃС‚СЂРѕРєР°РјРё
 			for (int i = 0; i < 40; i++) {
 				cout << endl;
 			}
@@ -370,9 +370,9 @@ void runGame()
 			startNewGame(deck, DECKSIZE, playerHand, playerHandSize, dealerHand, dealerHandSize, deckIndex);
 
 			if (languageChoice == 2) {
-				cout << endl << "Рука Дилера:" << endl;
+				cout << endl << "Р СѓРєР° Р”РёР»РµСЂР°:" << endl;
 				printHand(dealerHand, dealerHandSize, true);
-				cout << endl << "Рука Гравця:" << endl;
+				cout << endl << "Р СѓРєР° Р“СЂР°РІС†СЏ:" << endl;
 				printHand(playerHand, playerHandSize, false);
 			}
 			else {
@@ -387,18 +387,18 @@ void runGame()
 
 		case STOPGAME:
 			if (languageChoice == 2) {
-				cout << "Гру зупинено" << endl;
+				cout << "Р“СЂСѓ Р·СѓРїРёРЅРµРЅРѕ" << endl;
 			}
 			else {
 				cout << "Game stopped" << endl;
 			}
-			// Возвращаем стандартный цвет консоли перед полным выходом из программы
+			// Р’РѕР·РІСЂР°С‰Р°РµРј СЃС‚Р°РЅРґР°СЂС‚РЅС‹Р№ С†РІРµС‚ РєРѕРЅСЃРѕР»Рё РїРµСЂРµРґ РїРѕР»РЅС‹Рј РІС‹С…РѕРґРѕРј РёР· РїСЂРѕРіСЂР°РјРјС‹
 			setColor(COLOR_DEFAULT);
 			break;
 
 		case CHANGELANGUAGE:
-			cout << "Select language / Оберіть мову:" << endl;
-			cout << "1 - English" << endl << "2 - Українська" << endl;
+			cout << "Select language / РћР±РµСЂС–С‚СЊ РјРѕРІСѓ:" << endl;
+			cout << "1 - English" << endl << "2 - РЈРєСЂР°С—РЅСЃСЊРєР°" << endl;
 			cout << ">> ";
 			cin >> languageChoice;
 			break;
@@ -409,7 +409,7 @@ void runGame()
 
 		default:
 			if (languageChoice == 2) {
-				cout << "Некоректний вибір. Спробуйте ще раз." << endl;
+				cout << "РќРµРєРѕСЂРµРєС‚РЅРёР№ РІРёР±С–СЂ. РЎРїСЂРѕР±СѓР№С‚Рµ С‰Рµ СЂР°Р·." << endl;
 			}
 			else {
 				cout << "Invalid option. Please try again." << endl;
